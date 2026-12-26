@@ -7,9 +7,9 @@
   "theme_color": "#0d0e1b",
   "icons": [
     {
-      "src": "david.jpg",
+      "src": "icon.png",
       "sizes": "512x512",
-      "type": "image/jpeg"
+      "type": "image/png"
     }
   ]
 }

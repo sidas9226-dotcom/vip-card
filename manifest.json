@@ -1,0 +1,22 @@
+{
+  "name": "VIP Card - KoraPay",
+  "short_name": "VIP Card",
+  "description": "Application de transfert Mobile Money, virements UEMOA et carte virtuelle VIP.",
+  "start_url": "index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d0e1b",
+  "theme_color": "#0d0e1b",
+  "icons": [
+    {
+      "src": "david.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "david.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}

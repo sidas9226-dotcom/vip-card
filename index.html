@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0d0e1b">
+    <title>VIP Card - KoraPay</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-container">
+    <div id="toast" class="toast">Notification</div>
+
+    <header>
+        <div class="user-profile">
+            <img src="https://randomuser.me" alt="David" class="avatar-img">
+            <div>
+                <div class="hi-text">Salut, David</div>
+                <div class="sub-text">Bienvenue !</div>
+            </div>
+        </div>
+        <button class="notif-btn" onclick="showToast('Aucune nouvelle alerte')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            <span class="notif-dot"></span>
+        </button>
+    </header>
+
+    <div id="view-home" class="view active">
+        <div class="top-balance">
+            <span class="bal-label">Solde Total</span>
+            <div class="bal-row">
+                <span id="display-balance" class="bal-val">245 800 FCFA</span>
+                <button class="eye-btn" onclick="toggleBalance()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="card-section">
+            <div id="vip-card" class="gold-card">
+                <div class="frozen-tag">CARTE GELÉE</div>
+                <div class="gold-top">
+                    <span class="vip-badge">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M2 19h20v2H2v-2zm2-8l4 3 4-7 4 7 4-3-2 7H6l-2-7z"/></svg>
+                        VIP CARD
+                    </span>
+                    <button class="gold-eye-btn" onclick="toggleCardDetails()" id="btn-card-eye">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        <span id="eye-lbl">Afficher</span>
+                    </button>
+                </div>
+                <svg class="sim-chip" width="44" height="32" viewBox="0 0 44 32" fill="none">
+                    <rect x="0.5" y="0.5" width="43" height="31" rx="5.5" fill="url(#chipGrad)" stroke="#7c5800"/>
+                    <path d="M15 0.5V31.5M29 0.5V31.5M0.5 11H15M0.5 21H15M29 11H43.5M29 21H43.5M15 16H29" stroke="#7c5800" stroke-width="1"/>
+                    <defs><linearGradient id="chipGrad" x1="0" y1="0" x2="44" y2="32"><stop stop-color="#fff3b0"/><stop offset="0.5" stop-color="#e6b83a"/><stop offset="1" stop-color="#b58308"/></linearGradient></defs>
+                </svg>
+                <div id="card-num" class="gold-number">**** **** **** 8824</div>
+                <div id="card-iban" class="gold-iban">IBAN: BJ06 •••• •••• 9002</div>
+                <div class="gold-bottom">
+                    <div class="g-val">DAVID K. KOFFI &nbsp;&nbsp; 08/28 <span id="card-cvv"></span></div>
+                    <div class="mc-circles"><span class="mc-r"></span><span class="mc-y"></span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-circles">
+            <div class="act-box" onclick="switchTab('reload')">
+                <div class="circle-btn primary-purple">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+                </div>
+                <span>Recharger</span>
+            </div>
+            <div class="act-box" onclick="switchTab('transfer','momo')">
+                <div class="circle-btn dark-circle">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </div>
+                <span>Envoyer</span>
+            </div>
+            <div class="act-box" onclick="switchTab('transfer','bank')">
+                <div class="circle-btn dark-circle">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"/></svg>
+                </div>
+                <span>Virement</span>
+            </div>
+            <div class="act-box" onclick="toggleFreeze()">
+                <div class="circle-btn dark-circle" id="freeze-circle">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><path d="m20 16-4-4 4-4M4 8l4 4-4 4M16 4l-4 4-4-4M8 20l4-4 4 4"/></svg>
+                </div>
+                <span id="freeze-lbl">Geler</span>
+            </div>
+        </div>
+        <div class="sec-head">
+            <span>Envoi Rapide</span>
+            <span class="see-link" onclick="switchTab('contacts')">Voir tout</span>
+        </div>
+        <div class="quick-send-row">
+            <div class="qs-item" onclick="switchTab('transfer','momo')">
+                <div class="qs-avatar add-plus">+</div>
+                <span>Ajouter</span>
+            </div>
+            <div class="qs-item" onclick="quickSendTo('Amina S.','0197458210','momo')">
+                <img src="https://randomuser.me" alt="Amina" class="qs-photo">
+                <span>Amina</span>
+            </div>
+            <div class="qs-item" onclick="quickSendTo('Koffi T.','0195123456','momo')">
+                <img src="https://randomuser.me" alt="Koffi" class="qs-photo">
+                <span>Koffi</span>
+            </div>
+            <div class="qs-item" onclick="quickSendTo('Marie L.','0166223344','momo')">
+                <img src="https://randomuser.me" alt="Marie" class="qs-photo">
+                <span>Marie</span>
+            </div>
+            <div class="qs-item" onclick="quickSendTo('BOA Sarl','BJ0610100199','bank')">
+                <img src="https://randomuser.me" alt="BOA" class="qs-photo">
+                <span>BOA</span>
+            </div>
+        </div>
+
+        <div class="sec-head">
+            <span>Transactions Récentes</span>
+            <span class="see-link" onclick="switchTab('history')">Voir tout</span>
+        </div>
+        <div id="home-tx-list" class="tx-list"></div>
+    </div>
+
+    <div id="view-transfer" class="view">
+        <div class="sec-head"><span>Envoyer de l'argent</span></div>
+        <div class="form-pad">
+            <div class="tabs-2">
+                <div id="tab-momo" class="t-tab selected" onclick="selectChannel('momo')">Mobile Money</div>
+                <div id="tab-bank" class="t-tab" onclick="selectChannel('bank')">Virement Bancaire</div>
+            </div>
+            <div id="momo-fields">
+                <div class="ops-3">
+                    <div class="op-box selected" onclick="selectOperator(this,'MTN MoMo','MTN')">MTN MoMo</div>
+                    <div class="op-box" onclick="selectOperator(this,'Moov Money','MOOV')">Moov Money</div>
+                    <div class="op-box" onclick="selectOperator(this,'Celtiis','CEL')">Celtiis</div>
+                </div>
+                <div class="inp-grp"><label>Numéro (+229)</label><input type="tel" id="momo-phone" value="01 97 45 82 10"></div>
+            </div>
+            <div id="bank-fields" style="display:none;">
+                <div class="inp-grp"><label>Banque UEMOA</label><select id="bank-name"><option value="BOA">BOA</option><option value="Ecobank">Ecobank</option><option value="Coris Bank">Coris Bank</option><option value="UBA">UBA</option></select></div>
+                <div class="inp-grp"><label>Compte / IBAN</label><input type="text" id="bank-iban" value="BJ061 01001 4439002"></div>
+            </div>
+            <div class="inp-grp"><label>Bénéficiaire</label><input type="text" id="recipient-name" value="Amina S."></div>
+            <div class="inp-grp">
+                <label>Montant (FCFA)</label>
+                <input type="number" id="send-amount" value="15000" oninput="updateSummary()">
+                <div class="q-chips">
+                    <button class="q-chip" onclick="setAmount(5000)">5 000</button>
+                    <button class="q-chip" onclick="setAmount(10000)">10 000</button>
+                    <button class="q-chip" onclick="setAmount(25000)">25 000</button>
+                </div>
+            </div>
+            <div class="sum-card">
+                <div class="s-row"><span>Montant</span><span id="sum-amount">15 000 FCFA</span></div>
+                <div class="s-row"><span>Frais (1%)</span><span id="sum-fees">150 FCFA</span></div>
+                <div class="s-row tot"><span>Total</span><span id="sum-total">15 150 FCFA</span></div>
+            </div>
+            <button class="purple-cta" onclick="executeTransfer()">Confirmer l'envoi</button>
+        </div>
+    </div>
+
+    <div id="view-reload" class="view">
+        <div class="sec-head"><span>Recharger le compte</span></div>
+        <div class="form-pad">
+            <div class="inp-grp"><label>Source</label><select id="reload-source"><option>MTN MoMo</option><option>Moov Money</option><option>Celtiis</option></select></div>
+            <div class="inp-grp"><label>Montant (FCFA)</label><input type="number" id="reload-amount" value="50000"></div>
+            <button class="purple-cta" onclick="executeReload()">Créditer maintenant</button>
+        </div>
+    </div>
+
+    <div id="view-history" class="view">
+        <div class="sec-head"><span>Toutes les transactions</span></div>
+        <div id="full-tx-list" class="tx-list"></div>
+    </div>
+
+    <div id="view-contacts" class="view">
+        <div class="sec-head"><span>Contacts enregistrés</span></div>
+        <div class="tx-list">
+            <div class="tx-item" onclick="quickSendTo('Amina S.','0197458210','momo')"><div class="tx-l"><img src="https://randomuser.me" class="tx-photo"><div><h4>Amina S.</h4><p>MTN • 01 97 45 82 10</p></div></div><span class="see-link">Envoyer</span></div>
+            <div class="tx-item" onclick="quickSendTo('Koffi T.','0195123456','momo')"><div class="tx-l"><img src="https://randomuser.me" class="tx-photo"><div><h4>Koffi T.</h4><p>Moov • 01 95 12 34 56</p></div></div><span class="see-link">Envoyer</span></div>
+            <div class="tx-item" onclick="quickSendTo('BOA Sarl','BJ0610100199','bank')"><div class="tx-l"><img src="https://randomuser.me" class="tx-photo"><div><h4>BOA Sarl</h4><p>Virement • BJ0610100199</p></div></div><span class="see-link">Virer</span></div>
+        </div>
+    </div>
+
+    <div id="receipt-modal" class="modal-bg">
+        <div class="rec-box">
+            <div class="rec-ok">✓</div>
+            <div class="rec-title">VIP CARD • Reçu Officiel</div>
+            <div id="rec-amount" class="rec-amt">15 000 FCFA</div>
+            <div class="rec-pill">Transaction Réussie</div>
+            <div class="rec-details">
+                <div class="r-line"><span>Bénéficiaire</span><strong id="rec-name">Amina S.</strong></div>
+                <div class="r-line"><span>Canal</span><strong id="rec-dest">MTN MoMo</strong></div>
+                <div class="r-line"><span>Référence</span><strong id="rec-ref">#VIP-89412</strong></div>
+            </div>
+            <button class="purple-cta" onclick="shareReceipt()" style="margin-bottom:10px;">Partager le reçu</button>
+            <button class="dark-cta" onclick="closeReceipt()">Fermer</button>
+        </div>
+    </div>
+
+    <nav class="floating-nav">
+        <div id="nav-home" class="f-item active" onclick="switchTab('home')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+            <span>Accueil</span>
+        </div>
+        <div id="nav-transfer" class="f-item" onclick="switchTab('transfer','momo')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+        </div>
+        <div id="nav-history" class="f-item" onclick="switchTab('history')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+        </div>
+        <div id="nav-contacts" class="f-item" onclick="switchTab('contacts')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        </div>
+        <div id="nav-reload" class="f-item" onclick="switchTab('reload')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+        </div>
+    </nav>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
